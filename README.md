@@ -50,23 +50,63 @@ header p{
 
 }
 
-.search-box input{
+.search-wrapper{
+  width:100%;
+  display:flex;
+  justify-content:center;
+}
 
-    width:95%;
-    max-width:450px;
+.search-container{
+  width:600px;
+  height:55px;
+  background:white;
+  border-radius:35px;
+  display:flex;
+  align-items:center;
+  padding:6px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
 
-    padding:12px 15px;
+.search-container input{
+  flex:1;
+  border:none;
+  outline:none;
+  padding-left:20px;
+  font-size:16px;
+}
 
-    border:none;
-    outline:none;
 
-    border-radius:30px;
+/* pura button popup effect */
+.search-btn{
+  height:48px;
+  padding:0 35px;
+  border:none;
+  border-radius:30px;
+  background:#0d8cff;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
 
-    background:#f1f3f6;
+  transition:0.25s ease;
+  box-shadow:0 6px 15px rgba(0,140,255,0.4);
+}
 
-    font-size:14px;
 
-    box-shadow:0 2px 6px rgba(0,0,0,.1);
+/* mouse le jane par */
+.search-btn:hover{
+  transform:scale(1.08);
+}
+
+
+/* click karne par pura button bahar pop */
+.search-btn:active{
+  transform:scale(1.25);
+  box-shadow:0 0 35px rgba(0,140,255,0.8);
+}
+}
+
+
 }
 /* CLEAN TITLE ANIMATION */
 @keyframes textPop{
@@ -214,12 +254,29 @@ header p{
 <body>
 
 <!-- SEARCH -->
-
 <div class="search-wrapper">
+  <div class="search-container">
 
-<input type="text" id="searchInput" placeholder="🔍 Search products, brands...">
+    <input id="mySearch" type="text" placeholder="product, brand">
 
+    <button class="search-btn" onclick="searchNow()">
+      🔍 Search
+    </button>
+
+  </div>
 </div>
+
+
+<script>
+function searchNow(){
+
+  let text = document.getElementById("mySearch").value;
+
+  alert("Aapne search kiya: " + text);
+
+}
+</script>
+
 <header>
     <h1>🛒 Mera Online Store</h1>
     <p>Best Quality Products | Fast Delivery</p>
@@ -231,7 +288,7 @@ header p{
 
     <!-- PRODUCT 1 -->
     <div class="product">
-        <img src="chana.jpg">
+        <img src="divya.new.jpg">
         <div class="product-content">
             <h2>ROASTED SING</h2>
             <div class="price">₹150</div>
